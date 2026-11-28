@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'cz.orbitos.watch'
+ compileSdk 35
+ defaultConfig { applicationId 'cz.orbitos.watch'; minSdk 21; targetSdk 25; versionCode 4; versionName '0.4.0' }
+ sourceSets.main.java.srcDirs += '../shared/src/main/java'
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}

@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'cz.orbitos.phone'
+ compileSdk 35
+ defaultConfig { applicationId 'cz.orbitos.phone'; minSdk 24; targetSdk 35; versionCode 4; versionName '0.4.0' }
+ sourceSets.main.java.srcDirs += '../shared/src/main/java'
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}

@@ -1,0 +1,14 @@
+.gradle/
+**/build/
+local.properties
+*.apk
+*.img
+*.bin
+*.jks
+*.keystore
+watch-probe.txt
+platform-tools/
+stock-system/
+orbit-system/
+*-orbit-manifest.json
+__pycache__/

@@ -1,0 +1,28 @@
+name: Build Orbit OS components
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: python3 -m unittest discover -s tests -v
+      - run: bash tools/test-layout.sh
+      - run: bash tools/test-wire.sh
+      - run: gradle :watch:assembleDebug :phone:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbit-os-components
+          path: |
+            watch/build/outputs/apk/debug/*.apk
+            phone/build/outputs/apk/debug/*.apk
