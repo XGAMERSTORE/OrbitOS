@@ -1,6 +1,11 @@
 # Orbit OS — brány před instalací ROM
 
-Cílové zařízení: zatím pouze kandidát Amazfit Pace A1602/A1612 (MIPS, Android 5.1, 320×300). Nejde o nezávisle potvrzené údaje konkrétního kusu.
+Cílové zařízení: **Amazfit Pace A1612, ROM 2.8.5.0** (potvrzeno na obrazovce hodinek 28. 11. 2026). Předpoklady MIPS, Android 5.x a 320×300 je stále nutné ověřit přes ADB. Stav bootloaderu neznámý. A1602 není cílem tohoto konkrétního sestavení.
+
+## Kandidát původního firmware
+Komunitní archiv Paceficator/Saratoga: [popis stock ROM 2.8.5.0](https://www.htcmania.com/archive/index.php/t-1378116.html), [AndroidFileHost](https://www.androidfilehost.com/?fid=4349826312261647553), [MediaFire](https://www.mediafire.com/file/b0gg16t31fyq5fc/Stock_US_2.8.5.0_Firmware_Installer_Amazfit_Pace.zip/file). Dostupnost binárního archivu, jeho obsah, původ a kontrolní součet nejsou ověřeny. Nepoužívat k flashování, dokud nejsou ověřeny. Jde o kandidáta pro obnovu a integraci, nikoli Orbit OS. Sériová čísla a diagnostické výpisy nepublikovat.
+
+Po ADB diagnostice lze samostatně zkontrolovat stav bootloaderu pomocí `adb reboot bootloader`, `fastboot devices`, `fastboot getvar unlocked`, `fastboot reboot` (pokud fastboot zařízení rozpozná). Tyto příkazy nic neflashují ani neodemykají; při nejasném výsledku zastavit. Neprovádět `fastboot oem unlock` ani `fastboot flash` bez ověřeného postupu obnovy.
 
 1. Nabít a použít datovou kolébku. `START-DIAGNOSTIKA.cmd` pouze čte. Ověřit model, API, ABI, verzi systému, bootloader, HOME a oddíly. Neodemykat bootloader naslepo.
 2. GitHub Actions musí skutečně úspěšně sestavit oba APK. Ověřit podpis, manifest a kompatibilitu dex. Zkusit Orbit Home do uživatelské části a odinstalaci. Zkontrolovat, zda fyzické tlačítko, uspání, probuzení a originální launcher fungují.
