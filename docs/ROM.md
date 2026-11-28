@@ -7,6 +7,13 @@ Komunitní archiv Paceficator/Saratoga: [popis stock ROM 2.8.5.0](https://www.ht
 
 Po ADB diagnostice lze samostatně zkontrolovat stav bootloaderu pomocí `adb reboot bootloader`, `fastboot devices`, `fastboot getvar unlocked`, `fastboot reboot` (pokud fastboot zařízení rozpozná). Tyto příkazy nic neflashují ani neodemykají; při nejasném výsledku zastavit. Neprovádět `fastboot oem unlock` ani `fastboot flash` bez ověřeného postupu obnovy.
 
+## Ověřené údaje z ADB
+- A1612 / `huangheUS`, `watch`, build `huangheUS-2.8.5.0`, Android 5.1, API 22, MIPS.
+- Displej 320 × 300, density 238; Bluetooth Classic i LE deklarovány systémem (funkčnost bridge není ověřena).
+- `/system` je EXT4, připojený read-only; mapování oddílů: boot p1, recovery p2, system p7, data p8 na mmcblk0.
+- `ro.boot.flash.locked` a `ro.boot.verifiedbootstate` jsou prázdné: stav bootloaderu není znám. Ověřit `fastboot getvar unlocked` a `fastboot getvar version-bootloader` bez flashování.
+- Velikost oddílů, původní obraz, možnost obnovy a funkční boot Orbit OS zatím neověřeny.
+
 1. Nabít a použít datovou kolébku. `START-DIAGNOSTIKA.cmd` pouze čte. Ověřit model, API, ABI, verzi systému, bootloader, HOME a oddíly. Neodemykat bootloader naslepo.
 2. GitHub Actions musí skutečně úspěšně sestavit oba APK. Ověřit podpis, manifest a kompatibilitu dex. Zkusit Orbit Home do uživatelské části a odinstalaci. Zkontrolovat, zda fyzické tlačítko, uspání, probuzení a originální launcher fungují.
 3. Získat přesně odpovídající stock firmware a nezávisle ověřený postup návratu; ověřit původ a SHA-256. Zálohovat dostupná data a neprovádět flash bez ověřené možnosti obnovy. Bootloader a oddíly se mohou mezi firmware lišit.
