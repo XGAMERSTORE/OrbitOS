@@ -12,3 +12,8 @@ stock-system/
 orbit-system/
 *-orbit-manifest.json
 __pycache__/
+
+stock-A1612-2.8.5.0/
+stock-backup-A1612*/
+Stock_US_*_Firmware_Installer_Amazfit_Pace.zip
+*.img.gz
