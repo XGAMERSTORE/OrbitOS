@@ -21,6 +21,9 @@ Po ADB diagnostice lze samostatně zkontrolovat stav bootloaderu pomocí `adb re
 5. Před vytvořením obrazu rozhodnout formát souborového systému podle originálu, zkontrolovat velikost, způsob podpisu a ověřování bootu. Vyzkoušet obnovu. Univerzální flashovací skript není bezpečný a záměrně není součástí projektu.
 6. Až po testu bootu, dotyku, displeje, hodinek, nabíjení a opakovaného návratu vytvořit vydání ROM pro konkrétní model/build. Zachovat originální firmware jako možnost obnovy.
 
+## Další krok: záloha originálních oddílů
+Uživatel hlásí odemčený bootloader; výstup fastboot zatím nebyl nezávisle zkontrolován. V normálně spuštěném Androidu použij `adb shell id`. Pokud je výsledek `uid=0(root)`, spusť `python tools/backup_a1612.py --adb platform-tools/adb.exe` z kořene repozitáře. Nástroj ověřuje přesný build, architekturu, root, mapu a velikosti oddílů, čte pouze boot/recovery/system do počítače a zapisuje SHA-256. Nezálohuje uživatelská data, neflashuje a obnova není ověřena. Pokud root chybí, stáhni kandidátní stock archiv uvedený výše; nespouštěj jeho instalační skripty. Zálohy nepublikovat. Nástroj dosud nebyl spuštěn na skutečném zařízení.
+
 ## Akceptační zkoušky (dosud neprovedené)
 - Ciferník po startu; rozkliknutí menu, návrat tlačítkem; čas po probuzení a změně zóny.
 - Čitelnost chatových bublin, rozložení klávesnice na skutečné ploše, české znaky a emoji podle fontu.
