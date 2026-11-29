@@ -7,6 +7,9 @@ Komunitní archiv Paceficator/Saratoga: [popis stock ROM 2.8.5.0](https://www.ht
 
 Po ADB diagnostice lze samostatně zkontrolovat stav bootloaderu pomocí `adb reboot bootloader`, `fastboot devices`, `fastboot getvar unlocked`, `fastboot reboot` (pokud fastboot zařízení rozpozná). Tyto příkazy nic neflashují ani neodemykají; při nejasném výsledku zastavit. Neprovádět `fastboot oem unlock` ani `fastboot flash` bez ověřeného postupu obnovy.
 
+## Import stock archivu 2.8.5.0
+AndroidFileHost uvádí 331,6 MB a MD5 `6a585ccada2e6d673613721ff127243a` (Saratoga, 27. 11. 2019). Stáhni ZIP z odkazu výše na PC, nespouštěj jeho instalátor. Z kořene projektu spusť `python tools/import_stock_a1612.py Stock_US_2.8.5.0_Firmware_Installer_Amazfit_Pace.zip`. Nástroj ověří zveřejněné MD5, rozbalí pouze boot.img a system.img (případně z gzip), identifikuje formát a vytvoří SHA-256 manifest. MD5 není důkaz autenticity; build.prop, kapacita oddílu, integrita filesystemu a možnost obnovy vyžadují kontrolu. Binární ZIP se nepodařilo stáhnout z vývojového prostředí; import na skutečném archivu nebyl proveden. Nástroj nevytváří Orbit ROM ani neflashuje. Originální obrazy uchovávej mimo veřejný repozitář.
+
 ## Ověřené údaje z ADB
 - A1612 / `huangheUS`, `watch`, build `huangheUS-2.8.5.0`, Android 5.1, API 22, MIPS.
 - Displej 320 × 300, density 238; Bluetooth Classic i LE deklarovány systémem (funkčnost bridge není ověřena).
