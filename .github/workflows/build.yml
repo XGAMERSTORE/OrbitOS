@@ -20,6 +20,11 @@ jobs:
       - run: bash tools/test-layout.sh
       - run: bash tools/test-wire.sh
       - run: gradle :watch:assembleDebug :phone:assembleDebug
+      - name: Test ROM integration with compiled APK (synthetic EXT4)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y e2fsprogs
+          python3 tools/test_image_pipeline.py watch/build/outputs/apk/debug/watch-debug.apk "$ANDROID_HOME/build-tools/35.0.0/aapt" "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - uses: actions/upload-artifact@v4
         with:
           name: orbit-os-components
